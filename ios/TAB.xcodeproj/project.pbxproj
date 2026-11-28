@@ -1,0 +1,117 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000001 /* TABApp.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TABApp.swift; sourceTree = "<group>"; };
+		000000000000000000000002 /* TableLink.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableLink.swift; sourceTree = "<group>"; };
+		000000000000000000000003 /* TableMenuView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableMenuView.swift; sourceTree = "<group>"; };
+		000000000000000000000004 /* OrderingSheet.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderingSheet.swift; sourceTree = "<group>"; };
+		000000000000000000000005 /* Assets.xcassets */ = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000006 /* App-Info.plist */ = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App-Info.plist"; sourceTree = "<group>"; };
+		000000000000000000000007 /* Clip-Info.plist */ = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Clip-Info.plist"; sourceTree = "<group>"; };
+		000000000000000000000008 /* App.entitlements */ = { isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "App.entitlements"; sourceTree = "<group>"; };
+		000000000000000000000009 /* Clip.entitlements */ = { isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Clip.entitlements"; sourceTree = "<group>"; };
+		00000000000000000000000A /* Release.xcconfig */ = { isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Release.xcconfig"; sourceTree = "<group>"; };
+		00000000000000000000000B /* TAB source */ = { isa = PBXGroup; children = (000000000000000000000001, 000000000000000000000002, 000000000000000000000003, 000000000000000000000004, 000000000000000000000005, 000000000000000000000006, 000000000000000000000007, 000000000000000000000008, 000000000000000000000009, 00000000000000000000000A,); path = TAB; sourceTree = "<group>"; };
+		00000000000000000000000C /* TAB TABApp.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000001; };
+		00000000000000000000000D /* TAB TableLink.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000002; };
+		00000000000000000000000E /* TAB TableMenuView.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000003; };
+		00000000000000000000000F /* TAB OrderingSheet.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000004; };
+		000000000000000000000010 /* TAB Assets.xcassets */ = { isa = PBXBuildFile; fileRef = 000000000000000000000005; };
+		000000000000000000000011 /* TAB Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000000C, 00000000000000000000000D, 00000000000000000000000E, 00000000000000000000000F,); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000012 /* TAB Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000010,); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000013 /* TAB Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000014 /* TAB.app */ = { isa = PBXFileReference; lastKnownFileType = wrapper.application; path = TAB.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000015 /* TABClip TABApp.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000001; };
+		000000000000000000000016 /* TABClip TableLink.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000002; };
+		000000000000000000000017 /* TABClip TableMenuView.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000003; };
+		000000000000000000000018 /* TABClip OrderingSheet.swift */ = { isa = PBXBuildFile; fileRef = 000000000000000000000004; };
+		000000000000000000000019 /* TABClip Assets.xcassets */ = { isa = PBXBuildFile; fileRef = 000000000000000000000005; };
+		00000000000000000000001A /* TABClip Sources */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000015, 000000000000000000000016, 000000000000000000000017, 000000000000000000000018,); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000001B /* TABClip Resources */ = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000019,); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000001C /* TABClip Frameworks */ = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000001D /* TABClip.app */ = { isa = PBXFileReference; lastKnownFileType = wrapper.application; path = TABClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000001E /* Clip embed */ = { isa = PBXBuildFile; fileRef = 00000000000000000000001D; settings = { ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		00000000000000000000001F /* Embed App Clips */ = { isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips"; dstSubfolderSpec = 16; files = (00000000000000000000001E,); name = "Embed App Clips"; runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000022 /* Clip proxy */ = { isa = PBXContainerItemProxy; containerPortal = 000000000000000000000020; proxyType = 1; remoteGlobalIDString = 000000000000000000000021; remoteInfo = TABClip; };
+		000000000000000000000023 /* Clip dependency */ = { isa = PBXTargetDependency; target = 000000000000000000000021; targetProxy = 000000000000000000000022; };
+		000000000000000000000024 /* Products */ = { isa = PBXGroup; children = (000000000000000000000014, 00000000000000000000001D,); name = Products; sourceTree = "<group>"; };
+		000000000000000000000025 /* Main group */ = { isa = PBXGroup; children = (00000000000000000000000B, 000000000000000000000024,); sourceTree = "<group>"; };
+		000000000000000000000027 /* TAB */ = { isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000026; buildPhases = (000000000000000000000011, 000000000000000000000013, 000000000000000000000012, 00000000000000000000001F,); buildRules = (); dependencies = (000000000000000000000023,); name = TAB; productName = TAB; productReference = 000000000000000000000014; productType = "com.apple.product-type.application"; };
+		000000000000000000000021 /* TABClip */ = { isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000028; buildPhases = (00000000000000000000001A, 00000000000000000000001C, 00000000000000000000001B,); buildRules = (); dependencies = (); name = TABClip; productName = TABClip; productReference = 00000000000000000000001D; productType = "com.apple.product-type.application.on-demand-install-capable"; };
+		000000000000000000000029 /* Project Debug */ = { isa = XCBuildConfiguration; baseConfigurationReference = 00000000000000000000000A; buildSettings = {
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 5.0;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			}; name = Debug; };
+		00000000000000000000002A /* Project Release */ = { isa = XCBuildConfiguration; baseConfigurationReference = 00000000000000000000000A; buildSettings = {
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_VERSION = 5.0;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			}; name = Release; };
+		00000000000000000000002B /* Project configurations */ = { isa = XCConfigurationList; buildConfigurations = (000000000000000000000029, 00000000000000000000002A,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		00000000000000000000002C /* TAB Debug */ = { isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TAB_BUNDLE_ID)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TAB/App.entitlements;
+				INFOPLIST_FILE = "TAB/App-Info.plist";
+				SKIP_INSTALL = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			}; name = Debug; };
+		00000000000000000000002D /* TAB Release */ = { isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TAB_BUNDLE_ID)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TAB/App.entitlements;
+				INFOPLIST_FILE = "TAB/App-Info.plist";
+				SKIP_INSTALL = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			}; name = Release; };
+		000000000000000000000026 /* TAB configurations */ = { isa = XCConfigurationList; buildConfigurations = (00000000000000000000002C, 00000000000000000000002D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		00000000000000000000002E /* TABClip Debug */ = { isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TAB_BUNDLE_ID).Clip";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TAB/Clip.entitlements;
+				INFOPLIST_FILE = "TAB/Clip-Info.plist";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APP_CLIP";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			}; name = Debug; };
+		00000000000000000000002F /* TABClip Release */ = { isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TAB_BUNDLE_ID).Clip";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TAB/Clip.entitlements;
+				INFOPLIST_FILE = "TAB/Clip-Info.plist";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APP_CLIP";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			}; name = Release; };
+		000000000000000000000028 /* TABClip configurations */ = { isa = XCConfigurationList; buildConfigurations = (00000000000000000000002E, 00000000000000000000002F,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000020 /* Project */ = { isa = PBXProject; attributes = { LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; }; buildConfigurationList = 00000000000000000000002B; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = 000000000000000000000025; productRefGroup = 000000000000000000000024; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000027, 000000000000000000000021,); };
+	};
+	rootObject = 000000000000000000000020;
+}

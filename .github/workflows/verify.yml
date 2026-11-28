@@ -22,3 +22,14 @@ jobs:
           name: tab-web-build
           path: dist
           retention-days: 14
+          include-hidden-files: true
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the iOS app and embedded App Clip
+        run: |
+          xcodebuild -project ios/TAB.xcodeproj -scheme TAB -configuration Debug \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/tab-ios" \
+            CODE_SIGNING_ALLOWED=NO build
+          test -x "$RUNNER_TEMP/tab-ios/Build/Products/Debug-iphoneos/TAB.app/AppClips/TABClip.app/TABClip"
