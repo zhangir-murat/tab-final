@@ -1,0 +1,3 @@
+// The App Clip bundle identifier uses the full app identifier as its prefix.
+TAB_BUNDLE_ID = com.orangetoweranalytics.tab
+TAB_WEB_HOST = tab.orangetoweranalytics.com

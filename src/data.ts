@@ -238,6 +238,7 @@ export type Round = {
 };
 export type Tab = {
   venueId: string;
+  tableCode?: string;
   group: boolean;
   members: string[];
   method: string;
@@ -282,6 +283,7 @@ export type State = {
   tab: Tab | null;
   cart: Item[];
   cartVenue: string | null;
+  cartTableCode?: string;
   receipts: Receipt[];
   nextOrder: number;
 };

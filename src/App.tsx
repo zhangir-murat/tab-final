@@ -43,6 +43,7 @@ import {
 import QRCode from "qrcode";
 import type { Html5Qrcode } from "html5-qrcode";
 import { venues, drinks, initialState } from "./data";
+import { findTable, readTableLink } from "./table-links";
 import type { State, Venue, Friend, Drink, Item, Round, Receipt } from "./data";
 import {
   money,
@@ -69,6 +70,10 @@ function load(): State {
   }
 }
 const venueById = (id?: string) => venues.find((v) => v.id === id) || venues[0];
+const tableSuffix = (code?: string) => {
+  const table = code ? findTable(code) : undefined;
+  return table ? ` · ${table.label}` : "";
+};
 const Btn = ({
   children,
   onClick,
@@ -240,6 +245,7 @@ function QrImage({ value }: { value: string }) {
 export default function App() {
   const [state, setState] = useState<State>(load);
   const [route, setRoute] = useState<Route>({ page: "home" });
+  const [tableCode, setTableCode] = useState<string>();
   const history = useRef<Route[]>([]);
   const [modal, setModal] = useState<Modal | null>(null);
   const [toast, setToast] = useState("");
@@ -296,7 +302,25 @@ export default function App() {
     return () => window.removeEventListener("keydown", handler);
   }, []);
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
+    const url = new URL(location.href);
+    const link = readTableLink(url);
+    if (link?.kind === "invalid") {
+      setRoute({ page: "invalid-table" });
+      return;
+    }
+    if (link?.kind === "table") {
+      const { table, item } = link;
+      const venueRoute = { page: "venue", id: table.venue.id };
+      setTableCode(table.code);
+      history.current = item ? [venueRoute] : [];
+      setRoute(
+        item
+          ? { page: "drink", id: `${table.venue.id}/${item.id}` }
+          : venueRoute,
+      );
+      return;
+    }
+    const params = url.searchParams;
     const v = params.get("venue");
     if (v && venues.some((x) => x.id === v)) setRoute({ page: "venue", id: v });
     if (params.has("friend")) setModal({ type: "addFriend" });
@@ -323,14 +347,23 @@ export default function App() {
       ...s.activity,
     ],
   });
+  const tableCodeForVenue = (venueId: string) =>
+    tableCode && findTable(tableCode)?.venue.id === venueId
+      ? tableCode
+      : undefined;
   const sendRound = (base: State) => {
     if (!base.tab || !base.cart.length) return base;
     const r = makeRound(base.cart, base.nextOrder) as Round;
     return activity(
       {
         ...base,
-        tab: { ...base.tab, rounds: [...base.tab.rounds, r] },
+        tab: {
+          ...base.tab,
+          tableCode: base.tab.tableCode ?? base.cartTableCode,
+          rounds: [...base.tab.rounds, r],
+        },
         cart: [],
+        cartTableCode: undefined,
         cartVenue: null,
         nextOrder: base.nextOrder + 1,
       },
@@ -351,6 +384,9 @@ export default function App() {
       ...state,
       tab: {
         venueId: vid,
+        tableCode:
+          (state.cart.length ? state.cartTableCode : undefined) ??
+          tableCodeForVenue(vid),
         group,
         members: [],
         method,
@@ -375,6 +411,14 @@ export default function App() {
       notify("Close your current tab before ordering at another venue.");
       return;
     }
+    if (
+      state.tab.tableCode &&
+      state.cartTableCode &&
+      state.tab.tableCode !== state.cartTableCode
+    ) {
+      notify("Close your current tab before ordering at another table.");
+      return;
+    }
     const id = state.nextOrder;
     setState(sendRound(state));
     go("order", String(id));
@@ -390,7 +434,26 @@ export default function App() {
       notify("Send or clear your current round before changing venues.");
       return;
     }
-    update((s) => ({ ...s, cartVenue: vid, cart: [...s.cart, item] }));
+    const selectedTable = tableCodeForVenue(vid);
+    if (
+      selectedTable &&
+      state.tab?.tableCode &&
+      state.tab.tableCode !== selectedTable
+    ) {
+      notify("Close your current tab before ordering at another table.");
+      return;
+    }
+    const pendingTable = state.cart.length ? state.cartTableCode : undefined;
+    if (selectedTable && pendingTable && pendingTable !== selectedTable) {
+      notify("Send or clear your pending round before changing tables.");
+      return;
+    }
+    update((s) => ({
+      ...s,
+      cartVenue: vid,
+      cartTableCode: pendingTable ?? selectedTable ?? state.tab?.tableCode,
+      cart: [...s.cart, item],
+    }));
     go("venue", vid);
     notify(`${item.quantity} ${item.name} added to your round`);
   };
@@ -453,6 +516,8 @@ export default function App() {
         ? "profile"
         : "explore";
   const currentVenue = venueById(route.id);
+  const tableLabel = (venueId: string) =>
+    tableSuffix(tableCodeForVenue(venueId));
   const activeTotal = state.tab ? totals(state.tab.rounds).total : 0;
   const searchBox = (
     <div className="search-row">
@@ -775,6 +840,16 @@ export default function App() {
         </p>
       </>
     );
+  } else if (route.page === "invalid-table") {
+    content = (
+      <Empty
+        icon={<QrCode />}
+        title="Table link unavailable"
+        detail="Try scanning the sign at your table again."
+        action="Scan a TAB code"
+        onClick={() => setModal({ type: "scan" })}
+      />
+    );
   } else if (route.page === "venue")
     content = (
       <>
@@ -820,6 +895,7 @@ export default function App() {
             <p>
               <MapPin size={13} />
               {currentVenue.area}
+              {tableLabel(currentVenue.id)}
             </p>
           </div>
         </div>
@@ -993,6 +1069,7 @@ export default function App() {
       <DrinkView
         drink={d}
         venue={venueById(vid)}
+        tableLabel={tableLabel(vid)}
         state={state}
         back={back}
         add={(item) => addToCart(item, vid)}
@@ -1356,7 +1433,10 @@ export default function App() {
     content = t ? (
       <>
         {backHeader()}
-        <p className="eyebrow">{venueById(t.venueId).name} · Tonight</p>
+        <p className="eyebrow">
+          {venueById(t.venueId).name}
+          {tableSuffix(t.tableCode)} · Tonight
+        </p>
         <h1>{t.group ? "Group tab." : "Your tab."}</h1>
         <p className="tab-status">
           <i />
@@ -1529,7 +1609,10 @@ export default function App() {
       r && t ? (
         <div className={`order-screen ${showServer ? "show-server" : ""}`}>
           <div className="order-heading">
-            <p className="eyebrow">{venueById(t.venueId).name} · Tonight</p>
+            <p className="eyebrow">
+              {venueById(t.venueId).name}
+              {tableSuffix(t.tableCode)} · Tonight
+            </p>
             <h1>Your order.</h1>
             <p>
               Round {t.rounds.indexOf(r) + 1} ·{" "}
@@ -1605,7 +1688,10 @@ export default function App() {
     content = t ? (
       <>
         {backHeader()}
-        <p className="eyebrow">{venueById(t.venueId).name} · Tonight</p>
+        <p className="eyebrow">
+          {venueById(t.venueId).name}
+          {tableSuffix(t.tableCode)} · Tonight
+        </p>
         <h1>Close your tab.</h1>
         <div className="panel checkout-rounds">
           {t.rounds.map((r, i) => (
@@ -2022,6 +2108,12 @@ export default function App() {
           update={update}
           notify={notify}
           go={go}
+          openTable={(code, venueId) => {
+            setTableCode(code);
+            setMenuCategory("Cocktails");
+            setVenueSection("Menu");
+            go("venue", venueId);
+          }}
           authorize={authorize}
           submitRound={submitRound}
           closeTab={closeTab}
@@ -2097,12 +2189,14 @@ function ReceiptRow({
 function DrinkView({
   drink,
   venue,
+  tableLabel,
   state,
   back,
   add,
 }: {
   drink: Drink;
   venue: Venue;
+  tableLabel: string;
   state: State;
   back: () => void;
   add: (i: Item) => void;
@@ -2126,6 +2220,7 @@ function DrinkView({
       </div>
       <p className="eyebrow">
         {drink.category} · {venue.name}
+        {tableLabel}
       </p>
       <div className="drink-title">
         <h1>{drink.name}</h1>
@@ -2366,6 +2461,7 @@ type ModalProps = {
   update: (fn: (s: State) => State) => void;
   notify: (m: string) => void;
   go: (p: string, id?: string) => void;
+  openTable: (code: string, venueId: string) => void;
   authorize: (method: string, group: boolean) => void;
   submitRound: () => void;
   closeTab: () => void;
@@ -2382,6 +2478,7 @@ function ModalContent(props: ModalProps) {
     update,
     notify,
     go,
+    openTable,
     authorize,
     submitRound,
     closeTab,
@@ -3225,6 +3322,16 @@ function ModalContent(props: ModalProps) {
         onCode={(raw) => {
           try {
             const u = new URL(raw);
+            const link = readTableLink(u);
+            if (link?.kind === "invalid") {
+              notify("Table link unavailable. Try the sign at your table.");
+              return;
+            }
+            if (link?.kind === "table") {
+              openTable(link.table.code, link.table.venue.id);
+              notify(`${link.table.venue.name} · ${link.table.label}`);
+              return;
+            }
             const id = u.searchParams.get("venue");
             const friend = u.searchParams.get("friend");
             if (id && venues.some((v) => v.id === id)) {
@@ -3436,7 +3543,7 @@ function Scanner({
           id="scan-link"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="https://…?venue=…"
+          placeholder="https://…?table=…"
         />
         <IconBtn label="Open TAB link" onClick={() => onCode(input)}>
           <ChevronRight />

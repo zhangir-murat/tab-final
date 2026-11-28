@@ -44,6 +44,10 @@ The deployable app is generated in `dist/`. Relative asset paths support both a 
 - Browser-local persistence, reset controls, keyboard dialog focus management, reduced-motion support, iPhone safe-area spacing, and Home Screen metadata.
 - Bundled fonts; no third-party font requests at runtime.
 
+## Table signs and iPhone App Clip
+
+Open `/?table=a7k2` at the TAB website to try House of Yes, Table 12, or `/?table=m3p8` for Elsewhere, Table 4. These links go directly to the venue and keep the table on the demo order. The same link can be written to a table’s NFC tag or printed as a QR code. See [the iOS setup](ios/README.md) to configure the Apple launch card, build the App Clip, and generate a sign.
+
 ## Demo boundaries
 
 The PDF explicitly labels payment authorization as simulated. This build uses local demo data throughout: **no real charges, live bar orders, real social messages, multi-user synchronization, or payment credentials**. Venue menus, hours, and prices are illustrative. Covering a friend's tab uses an explicitly labeled sample balance. Split calculations do not collect money from anyone. Browser data is local to the device and may be cleared by the browser.
